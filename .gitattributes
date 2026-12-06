@@ -1,0 +1,9 @@
+# Everything here is built and run in the Linux container. Keep LF line endings
+# on Windows checkouts: CRLF breaks the Makefiles and the build.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.a binary
+*.so binary
+*.lvbitx binary
+*.pdf binary
+*.zip binary

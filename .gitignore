@@ -1,1 +1,3 @@
-*.DS_Store
+build/
+.myrio/
+.DS_Store
