@@ -1,0 +1,10 @@
+{
+  // The myRIO's address: 172.22.11.2 over USB. Over Wi-Fi, use the address
+  // the board shows in NI MAX or on its display.
+  "myrio.address": "172.22.11.2",
+  "myrio.sshPort": 22,
+  "myrio.gdbPort": 2345,
+
+  "files.eol": "\n",
+  "files.exclude": { "**/build": true, ".myrio": true }
+}

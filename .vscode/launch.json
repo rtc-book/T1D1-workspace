@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5: build the lab of the open file, copy it to the board, and stop at main.
+      "name": "Debug on myRIO",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/current",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb-multiarch",
+      "miDebuggerServerAddress": "${config:myrio.address}:${config:myrio.gdbPort}",
+      "stopAtEntry": true,
+      "setupCommands": [
+        { "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "myRIO: start gdbserver",
+      "postDebugTask": "myRIO: stop"
+    }
+  ]
+}

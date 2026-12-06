@@ -1,0 +1,22 @@
+{
+  // The D1a.2 development container for the myRIO (target T1a).
+  // Setup guide: https://github.com/rtc-book/D1a/blob/D1a.2/docs/setup.md
+  "name": "D1a myRIO",
+  "image": "ghcr.io/rtc-book/d1a:edge",
+  "remoteUser": "student",
+  // For the USB link to the myRIO: a virtual network interface in the container,
+  // and the address of the computer, where the RTC Book D1a Link extension listens.
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--device=/dev/net/tun",
+    "--add-host=host.docker.internal:host-gateway"
+  ],
+  "containerEnv": {
+    "D1A_WORKSPACE": "${containerWorkspaceFolder}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "rtc-book.d1a-link"]
+    }
+  }
+}

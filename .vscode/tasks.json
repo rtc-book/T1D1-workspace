@@ -1,0 +1,110 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "MYRIO_HOST": "${config:myrio.address}",
+      "MYRIO_SSH_PORT": "${config:myrio.sshPort}",
+      "MYRIO_GDB_PORT": "${config:myrio.gdbPort}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "myRIO: build",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["build", "${fileDirname}"],
+      "group": "build",
+      "presentation": { "clear": true },
+      "problemMatcher": {
+        "owner": "myrio",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      // Cmd-Shift-B (Ctrl-Shift-B): build, copy and run without the debugger.
+      // Output and Ctrl-C in the terminal. A task rather than a launch configuration,
+      // so nothing stays open after the program ends.
+      "label": "myRIO: run",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["run", "${fileDirname}"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "panel": "dedicated", "clear": true, "focus": true },
+      "problemMatcher": {
+        "owner": "myrio",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      // Started by "Debug on myRIO". VS Code attaches once gdbserver prints "Listening on port".
+      "label": "myRIO: start gdbserver",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["debug", "${fileDirname}"],
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "clear": true, "reveal": "always" },
+      "problemMatcher": {
+        "owner": "myrio",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "^myrio: building",
+          "endsPattern": "Listening on port \\d+"
+        }
+      }
+    },
+    {
+      "label": "myRIO: stop",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["stop"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      // Copies a file the program wrote on the board (run and debug copy them
+      // back when the program ends) into the open file's lab folder.
+      "label": "myRIO: copy a file from the board",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["fetch", "${input:boardFile}", "${fileDirname}"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "myRIO: set up board (once per computer)",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["setup"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "myRIO: open a shell on the board",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["ssh"],
+      "presentation": { "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "boardFile",
+      "type": "promptString",
+      "description": "Name of the file in the lab's folder on the board"
+    }
+  ]
+}

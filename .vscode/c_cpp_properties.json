@@ -1,0 +1,17 @@
+{
+  "configurations": [
+    {
+      "name": "myRIO",
+      "compilerPath": "/usr/bin/arm-linux-gnueabi-gcc",
+      "compilerArgs": [
+        "--sysroot=/opt/nilrt-sysroot",
+        "-march=armv7-a", "-mfpu=vfpv3", "-mfloat-abi=softfp"
+      ],
+      "includePath": ["${workspaceFolder}/C_Support", "${workspaceFolder}/T1", "/opt/d1a/include"],
+      "defines": ["MyRio_1900"],
+      "cStandard": "gnu17",
+      "intelliSenseMode": "linux-gcc-arm"
+    }
+  ],
+  "version": 4
+}
