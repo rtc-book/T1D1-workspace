@@ -3,6 +3,8 @@
   "configurations": [
     {
       // F5: build the lab of the open file, copy it to the board, and stop at main.
+      // In a sandbox folder, the program runs on this computer instead.
+      // myrio serves gdbserver at 127.0.0.1 in the container either way.
       "name": "Debug on myRIO",
       "type": "cppdbg",
       "request": "launch",
@@ -10,7 +12,7 @@
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb-multiarch",
-      "miDebuggerServerAddress": "${config:myrio.address}:${config:myrio.gdbPort}",
+      "miDebuggerServerAddress": "127.0.0.1:${config:myrio.gdbPort}",
       "stopAtEntry": true,
       "setupCommands": [
         { "text": "-enable-pretty-printing", "ignoreFailures": true }
