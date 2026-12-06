@@ -66,10 +66,12 @@
       }
     },
     {
+      // Run by VS Code when debugging ends. --debug: if a run was started while
+      // debugging, it's left running.
       "label": "myRIO: stop",
       "type": "shell",
       "command": "myrio",
-      "args": ["stop"],
+      "args": ["stop", "--debug"],
       "presentation": { "reveal": "silent" },
       "problemMatcher": []
     },
