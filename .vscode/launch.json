@@ -15,7 +15,10 @@
       "miDebuggerServerAddress": "127.0.0.1:${config:myrio.gdbPort}",
       "stopAtEntry": true,
       "setupCommands": [
-        { "text": "-enable-pretty-printing", "ignoreFailures": true }
+        { "text": "-enable-pretty-printing", "ignoreFailures": true },
+        // gdbserver stops the program's threads with SIGSTOP, and about 1 session
+        // in 80 on the board one of those reaches the debugger. Ignore it.
+        { "text": "handle SIGSTOP nostop noprint nopass", "ignoreFailures": true }
       ],
       "preLaunchTask": "myRIO: start gdbserver",
       "postDebugTask": "myRIO: stop"
