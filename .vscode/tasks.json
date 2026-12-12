@@ -2,7 +2,6 @@
   "version": "2.0.0",
   "options": {
     "env": {
-      "MYRIO_HOST": "${config:myrio.address}",
       "MYRIO_SSH_PORT": "${config:myrio.sshPort}",
       "MYRIO_GDB_PORT": "${config:myrio.gdbPort}"
     }
@@ -100,6 +99,23 @@
       "args": ["ssh"],
       "presentation": { "panel": "dedicated", "focus": true },
       "problemMatcher": []
+    },
+    {
+      // Also done each time the container starts.
+      "label": "RTC Book: update the workspace",
+      "type": "shell",
+      "command": "rtcbook",
+      "args": ["update"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTC Book: start a lab over",
+      "type": "shell",
+      "command": "rtcbook",
+      "args": ["lab", "${input:labName}", "--fresh"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
     }
   ],
   "inputs": [
@@ -107,6 +123,11 @@
       "id": "boardFile",
       "type": "promptString",
       "description": "Name of the file in the lab's folder on the board"
+    },
+    {
+      "id": "labName",
+      "type": "promptString",
+      "description": "The lab to start over from the course's version, such as lab3. Your copy is moved to lab3-previous."
     }
   ]
 }

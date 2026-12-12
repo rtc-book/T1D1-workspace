@@ -14,6 +14,9 @@
   "containerEnv": {
     "D1A_WORKSPACE": "${containerWorkspaceFolder}"
   },
+  // Each time the container starts: get the course's latest files, and copy any
+  // program in labs/ the student doesn't have yet (lab0, sandbox, ...).
+  "postStartCommand": "rtcbook update --start",
   "customizations": {
     "vscode": {
       "extensions": ["ms-vscode.cpptools", "rtc-book.d1a-link"]

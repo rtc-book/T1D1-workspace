@@ -1,3 +1,15 @@
+# The course's files are tracked, and rtcbook update keeps them up to date.
+# Everything else at the top is the student's: their copies of the programs in
+# labs/ (lab0, sandbox, ...), programs of their own, and rtcbook's and myrio's
+# records (.rtcbook, .myrio). Git ignores those, so an update never touches them.
+/*
+!/.devcontainer/
+!/.vscode/
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/labs/
+!/T1/
+!/C_Support/
 build/
-.myrio/
 .DS_Store
