@@ -93,6 +93,14 @@
       "problemMatcher": []
     },
     {
+      "label": "myRIO: check the board",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["check"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
+    },
+    {
       "label": "myRIO: open a shell on the board",
       "type": "shell",
       "command": "myrio",
@@ -116,6 +124,14 @@
       "args": ["lab", "${input:labName}", "--fresh"],
       "presentation": { "focus": true },
       "problemMatcher": []
+    },
+    {
+      "label": "RTC Book: get my work from GitHub",
+      "type": "shell",
+      "command": "rtcbook",
+      "args": ["restore", "${input:repoUrl}"],
+      "presentation": { "focus": true },
+      "problemMatcher": []
     }
   ],
   "inputs": [
@@ -128,6 +144,11 @@
       "id": "labName",
       "type": "promptString",
       "description": "The lab to start over from the course's version, such as lab3. Your copy is moved to lab3-previous."
+    },
+    {
+      "id": "repoUrl",
+      "type": "promptString",
+      "description": "Your repository's URL, such as https://github.com/you/workspace"
     }
   ]
 }
