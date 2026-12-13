@@ -10,7 +10,7 @@ Follow the [D1a setup guide](https://rtcbook.org/d1a-setup). It covers installin
 
 | Folder | Contents |
 |---|---|
-| `course-originals` | The course's programs: `lab0` to `lab8`, the examples `hello-world` and `debug-demo`, and `sandbox`, a program that runs on this computer instead of the board. VS Code opens these read-only. |
+| `course-originals` | The course's programs: `lab0` to `lab8`, the examples `hello-world` and `debug-demo`, and `sandbox`, a program that runs on this computer instead of the board. `hello-world` runs on this computer too: `myrio run hello-world` prints `myrio: running hello-world on this computer`. VS Code opens these read-only. |
 | `lab0`, `sandbox`, ... | Your own copies of the programs in `course-originals`, to work in. When the container starts, each program you don't have yet is copied from `course-originals`. |
 | `T1` | The T1 library: its headers and `lib/libT1.a` |
 | `C_Support` | NI's C support files for the myRIO, and their documentation |
