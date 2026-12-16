@@ -3,8 +3,9 @@
   "configurations": [
     {
       // F5: build the lab of the open file, copy it to the board, and stop at main.
-      // In a sandbox folder, the program runs on this computer instead.
-      // myrio serves gdbserver at 127.0.0.1 in the container either way.
+      // In a sandbox folder, the program runs on this computer instead, and with
+      // the task "RTC Book: use the T1a twin", a lab runs on the twin.
+      // myrio serves the debugger at 127.0.0.1 in the container each way.
       "name": "Debug on myRIO",
       "type": "cppdbg",
       "request": "launch",

@@ -18,6 +18,10 @@ Follow the [D1a setup guide](https://rtcbook.org/d1a-setup). It covers installin
 
 Each program builds into its own `build` folder. To make a new program, copy one of your folders and rename it.
 
+## Without a board: the T1a twin
+
+The T1a twin is a simulated target system in the development container. It runs the same programs as the myRIO, with a simulated display, keypad, motor, function generator and oscilloscope. Run the task **RTC Book: use the T1a twin**, then run and debug the labs as usual. The twin's panel opens beside the code, and is also at the address the terminal shows, http://localhost:4770. To use the board again, run the task **RTC Book: use the myRIO**. The [book's appendix](https://rtcbook.org/t1a-twin) describes the twin and what it doesn't simulate.
+
 ## Updates
 
 The course updates `course-originals`, `T1`, `C_Support` and the settings during the term. Each time the container starts, `rtcbook update` gets the course's latest files, and the task **RTC Book: update the workspace** does the same. Your own folders are not changed.

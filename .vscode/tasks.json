@@ -24,7 +24,8 @@
       }
     },
     {
-      // Cmd-Shift-B (Ctrl-Shift-B): build, copy and run without the debugger.
+      // Cmd-Shift-B (Ctrl-Shift-B): build, copy and run without the debugger, on
+      // the myRIO or the T1a twin ("RTC Book: use the T1a twin").
       // Output and Ctrl-C in the terminal. A task rather than a launch configuration,
       // so nothing stays open after the program ends.
       "label": "myRIO: run",
@@ -106,6 +107,24 @@
       "command": "myrio",
       "args": ["ssh"],
       "presentation": { "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      // Labs then run and debug on the T1a twin, a simulated target system, with
+      // the same tasks and keys. Its panel opens beside the code at the first run.
+      "label": "RTC Book: use the T1a twin",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["target", "twin"],
+      "presentation": { "focus": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "RTC Book: use the myRIO",
+      "type": "shell",
+      "command": "myrio",
+      "args": ["target", "board"],
+      "presentation": { "focus": false },
       "problemMatcher": []
     },
     {

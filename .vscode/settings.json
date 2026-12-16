@@ -4,6 +4,13 @@
   "myrio.sshPort": 22,
   "myrio.gdbPort": 2345,
 
+  // The T1a twin's panel opens beside the code when the twin starts. The
+  // debugger's port is for VS Code in the container only.
+  "remote.portsAttributes": {
+    "4770": { "label": "T1a twin", "onAutoForward": "openPreview" },
+    "2345": { "label": "Debugger", "onAutoForward": "ignore" }
+  },
+
   "files.eol": "\n",
   "files.readonlyInclude": { "course-originals/**": true, "C_Support/**": true, "T1/**": true },
   "files.exclude": { "**/build": true, ".myrio": true }
