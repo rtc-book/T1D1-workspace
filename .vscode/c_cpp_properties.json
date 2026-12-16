@@ -1,7 +1,7 @@
 {
   "configurations": [
     {
-      "name": "myRIO",
+      "name": "D1a",
       "compilerPath": "/usr/bin/arm-linux-gnueabi-gcc",
       "compilerArgs": [
         "--sysroot=/opt/nilrt-sysroot",
