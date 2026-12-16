@@ -20,7 +20,7 @@ Each program builds into its own `build` folder. To make a new program, copy one
 
 ## Without a board: the T1a twin
 
-The T1a twin is a simulated target system in the development container. It runs the same programs as the myRIO, with a simulated display, keypad, motor, function generator and oscilloscope. Run the task **RTC Book: use the T1a twin**, then run and debug the labs as usual. The twin's panel opens beside the code, and is also at the address the terminal shows, http://localhost:4770. To use the board again, run the task **RTC Book: use the myRIO**. The [book's appendix](https://rtcbook.org/t1a-twin) describes the twin and what it doesn't simulate.
+The T1a twin is a simulated target system in the development container. It runs the same programs as the myRIO, with a simulated display, keypad, motor, function generator and oscilloscope. Run the task **RTC Book: use the T1a twin**, then run and debug the labs as usual. The twin's panel opens in a tab, which can be dragged to the side of the code. It is also at the address the terminal shows, http://localhost:4770. To use the board again, run the task **RTC Book: use the myRIO**. The [book's appendix](https://rtcbook.org/t1a-twin) describes the twin and what it doesn't simulate.
 
 ## Updates
 

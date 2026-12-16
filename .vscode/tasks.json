@@ -111,7 +111,7 @@
     },
     {
       // Labs then run and debug on the T1a twin, a simulated target system, with
-      // the same tasks and keys. Its panel opens beside the code at the first run.
+      // the same tasks and keys. Its panel opens in a tab at the first run.
       "label": "RTC Book: use the T1a twin",
       "type": "shell",
       "command": "myrio",
