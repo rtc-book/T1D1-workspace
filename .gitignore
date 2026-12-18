@@ -2,6 +2,7 @@
 # C_Support, .vscode, ...) for a student's own repository, so this file lists
 # only what is generated.
 build/
+__pycache__/
 .DS_Store
 .rtcbook/
 .myrio/
