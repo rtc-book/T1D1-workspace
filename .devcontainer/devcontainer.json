@@ -20,7 +20,14 @@
   "postStartCommand": "rtcbook update --start",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-vscode.cpptools", "rtc-book.d1a-link"]
+      "extensions": ["ms-vscode.cpptools", "rtc-book.d1a-link", "ms-python.python", "ms-toolsai.jupyter"],
+      // The course's Python, for analysis and design work. The Python Environments
+      // extension is off because, in a newly created container, it starts before the
+      // Python extension and Python cells don't run until the window is reloaded.
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/d1a/python/bin/python",
+        "python.useEnvironmentsExtension": false
+      }
     }
   }
 }

@@ -10,7 +10,7 @@ Follow the [D1a setup guide](https://rtcbook.org/d1a-setup). It covers installin
 
 | Folder | Contents |
 |---|---|
-| `course-originals` | The course's programs: `lab0` to `lab8`, the examples `hello-world` and `debug-demo`, and `sandbox`, a program that runs on this computer instead of the board. `hello-world` runs on this computer too: `myrio run hello-world` prints `myrio: running hello-world on this computer`. VS Code opens these read-only. |
+| `course-originals` | The course's programs: `lab0` to `lab8`, the examples `hello-world` and `debug-demo`, `sandbox`, a program that runs on this computer instead of the board, and `python-example`, a Python example. `hello-world` runs on this computer too: `myrio run hello-world` prints `myrio: running hello-world on this computer`. VS Code opens these read-only. |
 | `lab0`, `sandbox`, ... | Your own copies of the programs in `course-originals`, to work in. When the container starts, each program you don't have yet is copied from `course-originals`. |
 | `T1` | The T1 library: its headers and `lib/libT1.a` |
 | `C_Support` | NI's C support files for the myRIO, and their documentation |
@@ -21,6 +21,10 @@ Each program builds into its own `build` folder. To make a new program, copy one
 ## Without a board: the T1a twin
 
 The T1a twin is a simulated target system in the development container. It runs the same programs as the myRIO, with a simulated display, keypad, motor, function generator and oscilloscope. Run the task **RTC Book: use the T1a twin**, then run and debug the labs as usual. The twin's panel opens in a tab, which can be dragged to the side of the code. It is also at the address the terminal shows, http://localhost:4770. To use the board again, run the task **RTC Book: use the myRIO**. The [book's appendix](https://rtcbook.org/t1a-twin) describes the twin and what it doesn't simulate.
+
+## Python
+
+The container has Python for the analysis and design work, with control, numpy, scipy and matplotlib. Open `course-originals/python-example/root_locus.py` and click Run Cell. Setup and more are at https://rtcbook.org/python-setup.
 
 ## Updates
 

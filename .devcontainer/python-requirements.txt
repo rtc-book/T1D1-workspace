@@ -1,0 +1,2 @@
+# The course's Python packages: rtcbook update installs these.
+rtcbook==0.1.0
