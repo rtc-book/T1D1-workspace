@@ -1,2 +1,2 @@
 # The course's Python packages: rtcbook update installs these.
-rtcbook==0.4.0
+rtcbook==0.5.0
